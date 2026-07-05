@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-ink: #1b1640;          /* deep indigo base - backgrounds, headers */
+  --color-ink-light: #2a2358;
+  --color-violet: #7c3aed;       /* primary accent */
+  --color-violet-dark: #6d28d9;
+  --color-coral: #ff6b6b;        /* secondary accent / warnings */
+  --color-mint: #2dd4bf;         /* success / active state */
+  --color-amber: #fbbf24;        /* renewal-soon warning */
+  --color-paper: #fafaf9;        /* card surface */
+  --color-paper-dim: #f3f1fb;    /* page background */
+  --color-ink-text: #2e2a4d;     /* body text on light surfaces */
+  --color-muted: #8b86ad;        /* secondary text */
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--color-paper-dim);
+  color: var(--color-ink-text);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom scrollbar - subtle, on-brand */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Visible focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
+}
+
+/* Signature element: perforated "ticket" edge for subscription/warranty cards */
+.ticket-edge {
+  position: relative;
+}
+.ticket-edge::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  width: 16px;
+  height: 16px;
+  background: var(--color-paper-dim);
+  border-radius: 50%;
+}
+.ticket-edge::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 24px;
+  width: 16px;
+  height: 16px;
+  background: var(--color-paper-dim);
+  border-radius: 50%;
+}
+
+.gradient-primary {
+  background-image: linear-gradient(135deg, var(--color-violet) 0%, var(--color-coral) 100%);
+}
+
+.gradient-text {
+  background-image: linear-gradient(135deg, var(--color-violet) 0%, var(--color-coral) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
